@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azzle - AI Technology & Startup</title>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Thư viện AOS cho hiệu ứng cuộn trang -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- CSS Custom cho hiệu ứng chữ chạy -->
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      animation: marquee 15s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-900 bg-white overflow-x-hidden has-[#video-toggle:checked]:overflow-hidden">
+
+  <!-- HEADER -->
+  <header id="header" class="absolute top-0 left-0 w-full z-50 bg-white">
+    <input type="checkbox" id="menu-toggle" class="peer hidden">
+
+    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between relative z-20 bg-white">
+      <a href="#" class="text-2xl font-bold">Azzle</a>
+
+      <nav class="hidden md:flex gap-8 font-medium items-center">
+        <!-- 1. DEMO -->
+        <div class="relative group py-2">
+          <a href="#" class="flex items-center gap-1">
+            Demo
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </a>
+          <div class="absolute top-full left-0 pt-2 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-300 z-50">
+            <div class="bg-white rounded-2xl py-3 w-40 shadow-lg border border-gray-100">
+              <a href="#" class="block px-5 py-2 hover:text-orange-500">Home 01</a>
+              <a href="#" class="block px-5 py-2 hover:text-orange-500">Home 02</a>
+              <a href="#" class="block px-5 py-2 hover:text-orange-500">Home 03</a>
+              <a href="#" class="block px-5 py-2 hover:text-orange-500">Home 04</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="#">About</a>
+
+        <!-- 2. SERVICES -->
+        <div class="relative group py-2">
+          <a href="#" class="flex items-center gap-1">
+            Services
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </a>
+          <div class="absolute top-full left-0 pt-2 opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto transition-all duration-300 z-50">
+            <div class="bg-white rounded-2xl py-3 w-48 shadow-lg border border-gray-100">
+              <a href="#" class="block px-5 py-2 hover:text-orange-500">Services</a>
+              <a href="#" class="block px-5 py-2 hover:text-orange-500">Service Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PAGES -->
+        <div class="relative group/pages py-2">
+          <a href="#" class="flex items-center gap-1">
+            Pages
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </a>
+          <div class="absolute top-full left-0 pt-2 opacity-0 invisible pointer-events-none group-hover/pages:opacity-100 group-hover/pages:visible group-hover/pages:pointer-events-auto transition-all duration-300 z-50">
+            <ul class="bg-white rounded-2xl py-3 w-40 shadow-lg border border-gray-100">
+              <li class="relative group/sub">
+                <a href="#" class="flex items-center justify-between px-5 py-2 hover:text-orange-500">
+                  Blogs
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </a>
+                <div class="absolute -top-3 left-full pl-2 opacity-0 invisible pointer-events-none group-hover/sub:opacity-100 group-hover/sub:visible group-hover/sub:pointer-events-auto transition-all duration-300">
+                  <ul class="bg-white rounded-2xl py-3 w-48 shadow-lg border border-gray-100">
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Blogs</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Blogs Details</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="relative group/sub">
+                <a href="#" class="flex items-center justify-between px-5 py-2 hover:text-orange-500">
+                  Team
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </a>
+                <div class="absolute -top-3 left-full pl-2 opacity-0 invisible pointer-events-none group-hover/sub:opacity-100 group-hover/sub:visible group-hover/sub:pointer-events-auto transition-all duration-300">
+                  <ul class="bg-white rounded-2xl py-3 w-48 shadow-lg border border-gray-100">
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Teams</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Team Details</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="relative group/sub">
+                <a href="#" class="flex items-center justify-between px-5 py-2 hover:text-orange-500">
+                  FAQ
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </a>
+                <div class="absolute -top-3 left-full pl-2 opacity-0 invisible pointer-events-none group-hover/sub:opacity-100 group-hover/sub:visible group-hover/sub:pointer-events-auto transition-all duration-300">
+                  <ul class="bg-white rounded-2xl py-3 w-48 shadow-lg border border-gray-100">
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">FAQ-1</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">FAQ-2</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="relative group/sub">
+                <a href="#" class="flex items-center justify-between px-5 py-2 hover:text-orange-500">
+                  Portfolio
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </a>
+                <div class="absolute -top-3 left-full pl-2 opacity-0 invisible pointer-events-none group-hover/sub:opacity-100 group-hover/sub:visible group-hover/sub:pointer-events-auto transition-all duration-300">
+                  <ul class="bg-white rounded-2xl py-3 w-48 shadow-lg border border-gray-100">
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Portfolio</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Portfolio Details</a></li>
+                  </ul>
+                </div>
+              </li>
+
+              <li>
+                <a href="#" class="block px-5 py-2 hover:text-orange-500">Pricing</a>
+              </li>
+
+              <li class="relative group/sub">
+                <a href="#" class="flex items-center justify-between px-5 py-2 hover:text-orange-500">
+                  Utilities
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="size-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </a>
+                <div class="absolute -top-3 left-full pl-2 opacity-0 invisible pointer-events-none group-hover/sub:opacity-100 group-hover/sub:visible group-hover/sub:pointer-events-auto transition-all duration-300">
+                  <ul class="bg-white rounded-2xl py-3 w-48 shadow-lg border border-gray-100">
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Error 404</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Login</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Signup</a></li>
+                    <li><a href="#" class="block px-5 py-2 hover:text-orange-500">Reset Password</a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="#">Contact</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#" class="relative inline-flex items-center justify-center px-6 py-2.5 rounded-full font-medium text-gray-900 border border-gray-900 overflow-hidden group">
+          <span class="absolute inset-0 bg-orange-500 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
+          <span class="relative z-10 group-hover:text-white transition-colors duration-300">Login</span>
+        </a>
+
+        <a href="#" class="relative inline-flex items-center justify-center px-6 py-2.5 rounded-full font-medium text-white bg-gray-900 border border-gray-900 overflow-hidden group">
+          <span class="absolute inset-0 bg-orange-500 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
+          <span class="relative z-10">Sign up free</span>
+        </a>
+      </div>
+
+      <label for="menu-toggle" class="md:hidden text-3xl focus:outline-none cursor-pointer">☰</label>
+    </div>
+
+    <div id="menuMobile" class="hidden peer-checked:block md:hidden bg-white px-5 py-4 shadow-lg border-t border-gray-100 relative z-10">
+      <a href="#features" class="block py-2">Services</a>
+      <a href="#about" class="block py-2">About</a>
+      <a href="#pricing" class="block py-2">Pricing</a>
+      <a href="#faq" class="block py-2">FAQ</a>
+      <a href="#contact" class="block py-2">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="pt-40 pb-16 bg-orange-50 text-center">
+    <div class="max-w-4xl mx-auto px-5">
+      <h1 data-aos="fade-up" class="text-4xl md:text-6xl font-bold">
+        Simplify your SaaS solution with <span class="text-orange-500">AI</span>
+      </h1>
+      <p data-aos="fade-up" data-aos-delay="150" class="mt-6 text-gray-600">
+        Our AI SAAS tool is a cloud-based software delivery model. It helps businesses
+        forecast demand for products and services and optimize inventory management
+        and supply chain operations.
+      </p>
+      <div data-aos="fade-up" data-aos-delay="300" class="flex items-center justify-center gap-4 mt-8">
+        <a href="#" class="relative inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-white bg-gray-900 border border-gray-900 overflow-hidden group">
+          <span class="absolute inset-0 bg-orange-500 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
+          <span class="relative z-10">Get started for free</span>
+        </a>
+
+        <a href="#" class="relative inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-gray-900 border border-gray-900 overflow-hidden group">
+          <span class="absolute inset-0 bg-orange-500 -translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out"></span>
+          <span class="relative z-10 group-hover:text-white transition-colors duration-300">Learn more</span>
+        </a>
+      </div>
+
+      <!-- Dashboard -->
+      <div data-aos="zoom-in" data-aos-delay="400" class="mt-14 rounded-3xl shadow-2xl overflow-hidden border border-gray-200 md:w-[120%] md:-translate-x-[8.33%] bg-white">
+        <img src="/img/hero-dashboard.jpg" alt="Dashboard Preview" class="w-full h-auto object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANDS -->
+  <section class="bg-[#EDE9E3] rounded-b-[60px] pb-20">
+    <div class="max-w-6xl mx-auto px-5 border-t border-gray-300"></div>
+    <p data-aos="fade-up" class="mt-14 px-5 text-center text-lg text-gray-900">
+      Companies of all sizes trust us to find AI SaaS critical to their growth and innovation
+    </p>
+    <div data-aos="fade-up" data-aos-delay="150" class="max-w-6xl mx-auto px-4 sm:px-5 mt-10 md:mt-14">
+      <div class="swiper brandSwiper select-none">
+        <div class="swiper-wrapper items-center">
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-1.png" alt="Brand 1" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-2.png" alt="Brand 2" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-3.png" alt="Brand 3" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-4.png" alt="Brand 4" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-5.png" alt="Brand 5" draggable="false"></div>
+
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-1.png" alt="Brand 1" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-2.png" alt="Brand 2" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-3.png" alt="Brand 3" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-4.png" alt="Brand 4" draggable="false"></div>
+          <div class="swiper-slide flex justify-center"><img src="/img/brand-5.png" alt="Brand 5" draggable="false"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CORE FEATURES ===== -->
+  <section id="features" class="py-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 data-aos="fade-up" class="text-4xl md:text-6xl font-bold text-gray-900 md:w-2/3 leading-tight">
+        Core features that<br>make it valuable
+      </h2>
+
+      <div data-aos="fade-up" data-aos-delay="150" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-gray-900 rounded-2xl overflow-hidden bg-gray-900 gap-[1px]">
+        <!-- Card 1 -->
+        <div class="group bg-white hover:bg-gray-900 p-8 xl:p-10 transition-colors duration-300 cursor-pointer flex flex-col justify-between h-full">
+          <div>
+            <div class="w-12 h-12">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-black-1.svg" class="w-full h-full object-contain block group-hover:hidden" alt="Resource Flexibility">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-orange-1.svg" class="w-full h-full object-contain hidden group-hover:block" alt="Resource Flexibility">
+            </div>
+            <h3 class="mt-8 text-2xl font-bold text-gray-900 group-hover:text-white transition-colors duration-300">Resource Flexibility</h3>
+            <p class="mt-4 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors duration-300">This is an excellent option for people &amp; small businesses who are starting out.</p>
+          </div>
+          <div class="mt-10">
+            <span class="inline-block text-2xl text-gray-900 group-hover:text-orange-500 group-hover:translate-x-2 transition-all duration-300">→</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group bg-white hover:bg-gray-900 p-8 xl:p-10 transition-colors duration-300 cursor-pointer flex flex-col justify-between h-full">
+          <div>
+            <div class="w-12 h-12">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-black-2.svg" class="w-full h-full object-contain block group-hover:hidden" alt="Managed Services">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-orange-2.svg" class="w-full h-full object-contain hidden group-hover:block" alt="Managed Services">
+            </div>
+            <h3 class="mt-8 text-2xl font-bold text-gray-900 group-hover:text-white transition-colors duration-300">Managed Services</h3>
+            <p class="mt-4 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors duration-300">This is an excellent option for people &amp; small businesses who are starting out.</p>
+          </div>
+          <div class="mt-10">
+            <span class="inline-block text-2xl text-gray-900 group-hover:text-orange-500 group-hover:translate-x-2 transition-all duration-300">→</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group bg-white hover:bg-gray-900 p-8 xl:p-10 transition-colors duration-300 cursor-pointer flex flex-col justify-between h-full">
+          <div>
+            <div class="w-12 h-12">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-black-3.svg" class="w-full h-full object-contain block group-hover:hidden" alt="Web-Based Access">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-orange-3.svg" class="w-full h-full object-contain hidden group-hover:block" alt="Web-Based Access">
+            </div>
+            <h3 class="mt-8 text-2xl font-bold text-gray-900 group-hover:text-white transition-colors duration-300">Web-Based Access</h3>
+            <p class="mt-4 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors duration-300">This is an excellent option for people &amp; small businesses who are starting out.</p>
+          </div>
+          <div class="mt-10">
+            <span class="inline-block text-2xl text-gray-900 group-hover:text-orange-500 group-hover:translate-x-2 transition-all duration-300">→</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group bg-white hover:bg-gray-900 p-8 xl:p-10 transition-colors duration-300 cursor-pointer flex flex-col justify-between h-full">
+          <div>
+            <div class="w-12 h-12">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-black-4.svg" class="w-full h-full object-contain block group-hover:hidden" alt="Resource Flexibility">
+              <img src="https://azzle.netlify.app/assets/img/th-1/service-icon-orange-4.svg" class="w-full h-full object-contain hidden group-hover:block" alt="Resource Flexibility">
+            </div>
+            <h3 class="mt-8 text-2xl font-bold text-gray-900 group-hover:text-white transition-colors duration-300">Resource Flexibility</h3>
+            <p class="mt-4 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors duration-300">This is an excellent option for people &amp; small businesses who are starting out.</p>
+          </div>
+          <div class="mt-10">
+            <span class="inline-block text-2xl text-gray-900 group-hover:text-orange-500 group-hover:translate-x-2 transition-all duration-300">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTIONS GIỚI THIỆU ===== -->
+  <div id="about" class="py-20 space-y-32">
+    <section class="max-w-6xl mx-auto px-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div data-aos="fade-right" class="w-full">
+          <img src="https://azzle.netlify.app/assets/img/th-1/content-image-1.jpg" alt="Accessible dashboard" class="w-full h-auto object-contain rounded-3xl">
+        </div>
+        <div data-aos="fade-left" class="space-y-6">
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+            Accessible to a wider audience
+          </h2>
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            Advanced AI capabilities accessible to a broader audience, including small &amp; medium-sized businesses and individuals who may not have the resources or expertise to develop.
+          </p>
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            Advanced AI capabilities accessible to a broader audience, including small &amp; medium-sized businesses and individuals who may not have the resources or expertise to develop.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-col-reverse lg:flex-row-reverse gap-12 lg:gap-20 items-center">
+        <div data-aos="fade-left" class="w-full lg:w-1/2">
+          <img src="https://azzle.netlify.app/assets/img/th-1/content-image-2.jpg" alt="Quick deploy interface" class="w-full h-auto object-contain rounded-3xl">
+        </div>
+        <div data-aos="fade-right" class="w-full lg:w-1/2 space-y-6">
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+            Providing quick deploy solutions
+          </h2>
+          <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+            Our AI SaaS solutions can be quickly deployed, enabling users to start benefiting from AI capabilities without lengthy setup and development times in fast-paced industries.
+          </p>
+          <ul class="space-y-4 pt-4">
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 mt-1 w-5 h-5 rounded-full bg-gray-900 text-white flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+              </span>
+              <span class="font-bold text-gray-900 text-base md:text-lg">Ready-to-use AI capabilities system</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 mt-1 w-5 h-5 rounded-full bg-gray-900 text-white flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+              </span>
+              <span class="font-bold text-gray-900 text-base md:text-lg">Users can quickly integrate AI features</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex-shrink-0 mt-1 w-5 h-5 rounded-full bg-gray-900 text-white flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+              </span>
+              <span class="font-bold text-gray-900 text-base md:text-lg">Time savings translate to cost savings</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== AI-POWERED SECTION & VIDEO MODAL ===== -->
+  <input type="checkbox" id="video-toggle" class="peer/video hidden">
+
+  <div id="videoModal" class="fixed inset-0 z-[100] hidden peer-checked/video:flex items-center justify-center">
+    <label for="video-toggle" class="absolute inset-0 bg-black/80 cursor-pointer"></label>
+    <div class="relative w-full max-w-4xl mx-4 z-10">
+      <label for="video-toggle" class="absolute -top-10 right-0 text-white text-3xl hover:text-orange-500 cursor-pointer">&times;</label>
+      <div class="relative w-full pb-[56.25%] bg-black">
+        <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/S19UcWdOA-I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <section class="max-w-6xl mx-auto px-5 py-20">
+    <div data-aos="fade-up" class="bg-gray-900 rounded-[2rem] p-4 lg:p-6 overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <label for="video-toggle" class="relative group block cursor-pointer">
+          <img src="https://azzle.netlify.app/assets/img/th-1/funfact-image.jpg" alt="Working with AI" class="w-full h-full object-cover rounded-2xl md:rounded-[2rem]">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white group-hover:scale-110 transition-transform duration-300">
+              <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-gray-900 group-hover:text-orange-500 transition-colors duration-300">
+                <span class="font-bold text-sm">Play</span>
+              </div>
+            </div>
+          </div>
+        </label>
+
+        <div class="text-white lg:pr-10">
+          <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            AI-powered that streamline tasks
+          </h2>
+          <p class="mt-6 text-gray-300 text-lg leading-relaxed">
+            As your business grows or your AI SaaS needs change, you can easily adjust your subscription level to match those needs. This flexibility ensures that AI remains an asset.
+          </p>
+          <div id="khungSo" class="mt-12 grid grid-cols-2 gap-8 pt-10 border-t border-gray-700/50">
+  <div>
+    <h3 id="so1" class="text-5xl md:text-6xl font-bold text-orange-500">0%</h3>
+    <p class="mt-2 text-gray-400 font-medium">Customer service inquiries</p>
+  </div>
+  <div>
+    <h3 id="so2" class="text-5xl md:text-6xl font-bold text-orange-500">0%</h3>
+    <p class="mt-2 text-gray-400 font-medium">Using financial institutions</p>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING SECTION ===== -->
+  <section id="pricing" class="py-24 bg-white group/pricing">
+    <input type="radio" name="plan" id="monthly" class="hidden" checked>
+    <input type="radio" name="plan" id="annually" class="hidden">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 data-aos="fade-up" class="text-4xl md:text-5xl font-bold text-center text-gray-900">Cost-effectively build any software</h2>
+      <div data-aos="fade-up" data-aos-delay="100" class="flex justify-center mt-12 mb-16">
+        <div class="inline-flex p-1 bg-white border border-gray-300 rounded-full shadow-sm relative">
+          <label for="monthly" class="cursor-pointer px-8 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 text-gray-600 hover:text-gray-900 group-has-[#monthly:checked]/pricing:bg-gray-900 group-has-[#monthly:checked]/pricing:text-white">
+            Monthly
+          </label>
+          <label for="annually" class="cursor-pointer px-8 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 text-gray-600 hover:text-gray-900 group-has-[#annually:checked]/pricing:bg-gray-900 group-has-[#annually:checked]/pricing:text-white">
+            Annually
+          </label>
+        </div>
+      </div>
+
+      <!-- THÁNG -->
+      <div id="giaThang" class="hidden group-has-[#monthly:checked]/pricing:grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div data-aos="fade-up" data-aos-delay="0" class="group bg-[#EAE7DF] hover:bg-[#2c2c2c] rounded-xl p-8 lg:p-10 transition-colors duration-300 flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-900 group-hover:text-white transition-colors">Beginner</h3>
+          <p class="mt-2 text-gray-600 group-hover:text-gray-400 text-sm transition-colors">Up to 10 members</p>
+          <p class="mt-8 flex items-baseline gap-2 text-gray-600 group-hover:text-gray-400 transition-colors">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-900 group-hover:text-white transition-colors">$25</span>/Per month
+          </p>
+          <p class="mt-6 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors flex-grow">
+            This is an excellent option for people &amp; small businesses who are starting out.
+          </p>
+          <div class="mt-10 w-full text-center py-3.5 rounded-full font-bold border-2 border-gray-900 text-gray-900 bg-transparent group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white transition-all duration-300 cursor-pointer">
+            Choose the plan
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="150" class="group bg-[#EAE7DF] hover:bg-[#2c2c2c] rounded-xl p-8 lg:p-10 transition-colors duration-300 flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-900 group-hover:text-white transition-colors">Starter</h3>
+          <p class="mt-2 text-gray-600 group-hover:text-gray-400 text-sm transition-colors">Up to 50 members</p>
+          <p class="mt-8 flex items-baseline gap-2 text-gray-600 group-hover:text-gray-400 transition-colors">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-900 group-hover:text-white transition-colors">$89</span>/Per month
+          </p>
+          <p class="mt-6 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors flex-grow">
+            This plan is suitable for e-commerce stores as well as professional blogs.
+          </p>
+          <div class="mt-10 w-full text-center py-3.5 rounded-full font-bold border-2 border-gray-900 text-gray-900 bg-transparent group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white transition-all duration-300 cursor-pointer">
+            Choose the plan
+          </div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="group bg-[#EAE7DF] hover:bg-[#2c2c2c] rounded-xl p-8 lg:p-10 transition-colors duration-300 flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-900 group-hover:text-white transition-colors">Pro</h3>
+          <p class="mt-2 text-gray-600 group-hover:text-gray-400 text-sm transition-colors">Up to 100 members</p>
+          <p class="mt-8 flex items-baseline gap-2 text-gray-600 group-hover:text-gray-400 transition-colors">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-900 group-hover:text-white transition-colors">$199</span>/Per month
+          </p>
+          <p class="mt-6 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors flex-grow">
+            Ideal for handling complicated projects, enterprise-level projects, and websites.
+          </p>
+          <div class="mt-10 w-full text-center py-3.5 rounded-full font-bold border-2 border-gray-900 text-gray-900 bg-transparent group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white transition-all duration-300 cursor-pointer">
+            Choose the plan
+          </div>
+        </div>
+      </div>
+
+      <!-- NĂM -->
+      <div id="giaNam" class="hidden group-has-[#annually:checked]/pricing:grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="group bg-[#EAE7DF] hover:bg-[#2c2c2c] rounded-xl p-8 lg:p-10 transition-colors duration-300 flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-900 group-hover:text-white transition-colors">Beginner</h3>
+          <p class="mt-2 text-gray-600 group-hover:text-gray-400 text-sm transition-colors">Up to 10 members</p>
+          <p class="mt-8 flex items-baseline gap-2 text-gray-600 group-hover:text-gray-400 transition-colors">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-900 group-hover:text-white transition-colors">$240</span>/Per year
+          </p>
+          <p class="mt-6 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors flex-grow">
+            This is an excellent option for people &amp; small businesses who are starting out.
+          </p>
+          <div class="mt-10 w-full text-center py-3.5 rounded-full font-bold border-2 border-gray-900 text-gray-900 bg-transparent group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white transition-all duration-300 cursor-pointer">
+            Choose the plan
+          </div>
+        </div>
+        <div class="group bg-[#EAE7DF] hover:bg-[#2c2c2c] rounded-xl p-8 lg:p-10 transition-colors duration-300 flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-900 group-hover:text-white transition-colors">Starter</h3>
+          <p class="mt-2 text-gray-600 group-hover:text-gray-400 text-sm transition-colors">Up to 50 members</p>
+          <p class="mt-8 flex items-baseline gap-2 text-gray-600 group-hover:text-gray-400 transition-colors">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-900 group-hover:text-white transition-colors">$960</span>/Per year
+          </p>
+          <p class="mt-6 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors flex-grow">
+            This plan is suitable for e-commerce stores as well as professional blogs.
+          </p>
+          <div class="mt-10 w-full text-center py-3.5 rounded-full font-bold border-2 border-gray-900 text-gray-900 bg-transparent group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white transition-all duration-300 cursor-pointer">
+            Choose the plan
+          </div>
+        </div>
+        <div class="group bg-[#EAE7DF] hover:bg-[#2c2c2c] rounded-xl p-8 lg:p-10 transition-colors duration-300 flex flex-col">
+          <h3 class="text-3xl font-bold text-gray-900 group-hover:text-white transition-colors">Pro</h3>
+          <p class="mt-2 text-gray-600 group-hover:text-gray-400 text-sm transition-colors">Up to 100 members</p>
+          <p class="mt-8 flex items-baseline gap-2 text-gray-600 group-hover:text-gray-400 transition-colors">
+            <span class="text-5xl lg:text-6xl font-extrabold text-gray-900 group-hover:text-white transition-colors">$1800</span>/Per year
+          </p>
+          <p class="mt-6 text-gray-600 group-hover:text-gray-300 text-sm leading-relaxed transition-colors flex-grow">
+            Ideal for handling complicated projects, enterprise-level projects, and websites.
+          </p>
+          <div class="mt-10 w-full text-center py-3.5 rounded-full font-bold border-2 border-gray-900 text-gray-900 bg-transparent group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white transition-all duration-300 cursor-pointer">
+            Choose the plan
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section class="py-24 bg-white" id="faq">
+    <div class="max-w-7xl mx-auto px-5 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+      <div data-aos="fade-right">
+        <h2 class="text-5xl lg:text-[3.5rem] font-bold text-gray-900 leading-tight">
+          Freely ask us for<br>more information
+        </h2>
+        <p class="mt-6 text-gray-600 text-lg leading-relaxed lg:max-w-md">
+          Our AI SaaS solutions can be quickly deployed, enabling users to start benefiting from AI capabilities without lengthy setup and development times in fast-paced industries.
+        </p>
+        <a href="#" class="mt-10 inline-block px-8 py-3.5 bg-gray-900 text-white font-bold rounded-full hover:bg-orange-500 transition-colors duration-300">
+          Ask you questions
+        </a>
+      </div>
+      <div data-aos="fade-left" class="flex flex-col pt-4">
+        <div class="border-b border-gray-200">
+          <details class="group py-6" open>
+            <summary class="flex justify-between items-center font-bold text-xl text-gray-900 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-orange-500 transition-colors">
+              How do I start AI SaaS?
+              <span class="text-3xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+            </summary>
+            <div class="mt-4 text-gray-600 leading-relaxed pr-8">
+              Go to our the official website and require users to create an account. You'll need to provide some basic information and agree to our terms and conditions.
+            </div>
+          </details>
+        </div>
+        <div class="border-b border-gray-200">
+          <details class="group py-6">
+            <summary class="flex justify-between items-center font-bold text-xl text-gray-900 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-orange-500 transition-colors">
+              Can I customize AI SaaS solutions?
+              <span class="text-3xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+            </summary>
+            <div class="mt-4 text-gray-600 leading-relaxed pr-8">
+              Go to our the official website and require users to create an account. You'll need to provide some basic information and agree to our terms and conditions.
+            </div>
+          </details>
+        </div>
+        <div class="border-b border-gray-200">
+          <details class="group py-6">
+            <summary class="flex justify-between items-center font-bold text-xl text-gray-900 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:text-orange-500 transition-colors">
+              How can AI benefit my business?
+              <span class="text-3xl font-light transition-transform duration-300 group-open:rotate-45">+</span>
+            </summary>
+            <div class="mt-4 text-gray-600 leading-relaxed pr-8">
+              Go to our the official website and require users to create an account. You'll need to provide some basic information and agree to our terms and conditions.
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="py-16 bg-black">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold text-center text-white">Positive feedback from our users</h2>
+      <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-aos="fade-up" data-aos-delay="0" class="bg-gray-900 p-6 rounded-3xl hover:shadow-xl hover:-translate-y-1 transition border border-gray-800">
+          <p class="text-orange-500">★★★★★</p>
+          <p class="mt-3 text-gray-300">“This AI SaaS tool has revolutionized the way we process and analyze data. This is a game-changer for our business.”</p>
+          <p class="mt-4 text-white font-semibold">Max Weber <span class="block text-sm font-normal text-gray-400">HR Manager</span></p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="150" class="bg-gray-900 p-6 rounded-3xl hover:shadow-xl hover:-translate-y-1 transition border border-gray-800">
+          <p class="text-orange-500">★★★★★</p>
+          <p class="mt-3 text-gray-300">“It answers immediately, and we've seen a significant reduction in response time. Our customers love it!”</p>
+          <p class="mt-4 text-white font-semibold">Douglas Smith <span class="block text-sm font-normal text-gray-400">Businessman</span></p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="bg-gray-900 p-6 rounded-3xl hover:shadow-xl hover:-translate-y-1 transition border border-gray-800">
+          <p class="text-orange-500">★★★★★</p>
+          <p class="mt-3 text-gray-300">“It is accurate, fast and supports multiple languages. It is a must for any international business.”</p>
+          <p class="mt-4 text-white font-semibold">Abraham Maslo <span class="block text-sm font-normal text-gray-400">Founder @ Marketing Company</span></p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="0" class="bg-gray-900 p-6 rounded-3xl hover:shadow-xl hover:-translate-y-1 transition border border-gray-800">
+          <p class="text-orange-500">★★★★★</p>
+          <p class="mt-3 text-gray-300">“Security is a top concern for us, and AI SaaS takes it seriously. It's a reassuring layer of protection.”</p>
+          <p class="mt-4 text-white font-semibold">Jack Fayol <span class="block text-sm font-normal text-gray-400">HR Manager</span></p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="150" class="bg-gray-900 p-6 rounded-3xl hover:shadow-xl hover:-translate-y-1 transition border border-gray-800">
+          <p class="text-orange-500">★★★★★</p>
+          <p class="mt-3 text-gray-300">“Their APIs were well documented, and their support team was super cool.”</p>
+          <p class="mt-4 text-white font-semibold">Karen Lynn <span class="block text-sm font-normal text-gray-400">Software Engineer</span></p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300" class="bg-gray-900 p-6 rounded-3xl hover:shadow-xl hover:-translate-y-1 transition border border-gray-800">
+          <p class="text-orange-500">★★★★★</p>
+          <p class="mt-3 text-gray-300">“The return on investment has exceeded our expectations. It's an investment in the future of our business.”</p>
+          <p class="mt-4 text-white font-semibold">Henry Ochi <span class="block text-sm font-normal text-gray-400">Bank Manager</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contact" class="bg-gray-900 text-white">
+    <!-- Chữ chạy ngang -->
+    <div class="overflow-hidden border-b border-white/10 py-6">
+      <div class="flex w-max gap-12 text-4xl md:text-6xl font-bold animate-marquee">
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+        <span>✦ Start building software</span>
+      </div>
+    </div>
+
+    <div data-aos="fade-up" class="max-w-6xl mx-auto px-5 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <a href="#" class="text-2xl font-bold">Az<span class="text-orange-500">zle</span></a>
+        <p class="mt-4 text-sm text-gray-400">
+          Our mission is to harness the power of AI to solve complex business challenges
+          and enhance user experiences across digital platforms.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4">Primary Pages</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#home" class="hover:text-orange-500 transition-colors">Home</a></li>
+          <li><a href="#about" class="hover:text-orange-500 transition-colors">About Us</a></li>
+          <li><a href="#features" class="hover:text-orange-500 transition-colors">Services</a></li>
+          <li><a href="#pricing" class="hover:text-orange-500 transition-colors">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4">Utility pages</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-orange-500 transition-colors">Signup</a></li>
+          <li><a href="#" class="hover:text-orange-500 transition-colors">Login</a></li>
+          <li><a href="#" class="hover:text-orange-500 transition-colors">404 Not found</a></li>
+          <li><a href="#" class="hover:text-orange-500 transition-colors">Password Reset</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-4">Subscribe to our newsletter</h4>
+        <div class="flex bg-white/10 rounded-full p-1 focus-within:ring-2 focus-within:ring-orange-500 transition-all">
+          <input type="email" placeholder="Your email" class="bg-transparent flex-1 px-4 outline-none text-sm placeholder:text-gray-500 border-none focus:ring-0">
+          <button class="bg-orange-500 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white hover:text-gray-900 transition-colors">→</button>
+        </div>
+      </div>
+    </div>
+    <p class="border-t border-white/10 py-5 text-center text-sm text-gray-500">
+      © Copyright 2023, All Rights Reserved by Mthemeus
+    </p>
+  </footer>
+
+  <script>
+  // 1. Hiệu ứng cuộn trang
+  AOS.init({
+    duration: 800,
+    once: true
+  });
+
+  // 2. Slider logo Brand
+  new Swiper('.brandSwiper', {
+    loop: true,
+    grabCursor: true,
+    slidesPerView: 2,
+    spaceBetween: 24,
+    autoplay: {
+      delay: 500,
+      disableOnInteraction: false
+    },
+    breakpoints: {
+      640: { slidesPerView: 3 },
+      1024: { slidesPerView: 5 }
+    }
+  });
+
+  // 3. Hiệu ứng chạy số
+  let daChay = false;
+
+  function chaySo(id, soCuoi) {
+    let dem = 0;
+    let the = document.getElementById(id);
+
+    let boDem = setInterval(function () {
+      dem++;
+      the.innerHTML = dem + "%";
+
+      if (dem >= soCuoi) {
+        clearInterval(boDem);
+      }
+    }, 20);
+  }
+
+  window.onscroll = function () {
+    let khungSo = document.getElementById("khungSo");
+    let viTri = khungSo.getBoundingClientRect().top;
+
+    if (viTri < window.innerHeight && daChay == false) {
+      chaySo("so1", 92);
+      chaySo("so2", 75);
+      daChay = true;
+    }
+  };
+</script>
+</body>
+</html>
